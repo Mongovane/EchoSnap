@@ -1,6 +1,6 @@
 # EchoSnap（回响快语）
 
-基于 **Rust + Tauri v2** 重构的桌面版游戏快捷发言与 AI 截图回击工具（前身为 `Mongovane/ZuAnBot`）。界面与工程规范参考 [stencil-hq/tern](https://github.com/stencil-hq/tern) 的 **Geist Glass** 设计系统（MIT），在保留原版全部词库管理能力的同时，完整实现 **「截图 → 本地 WinRT OCR → xAI (`grok-3-fast`) / OpenAI 兼容模型 → 自动回击」** 工作流，并修复了原 C# 实现中的稳定性、兼容性与安全性问题。
+基于 **Rust + Tauri v2** 重构的桌面版游戏快捷发言与 AI 截图回击工具.完整实现 **「截图 → 本地 WinRT OCR → xAI (`grok-3-fast`) / OpenAI 兼容模型 → 自动回击」** 工作流，并修复了原 C# 实现中的稳定性、兼容性与安全性问题。
 
 > **命名说明**：新名称 **EchoSnap**（回响快语）对应产品的两个核心能力：**Echo**（对游戏聊天的机智回响与快捷语料）+ **Snap**（一键冻结截图与瞬间响应）。原有 `ZuAnBot` 用户数据目录 `%LOCALAPPDATA%\ZuAnBot\wordsLibrary.json` 与凭据条目会自动无缝迁移，无需手动导出。
 
