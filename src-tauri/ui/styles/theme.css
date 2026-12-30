@@ -1,0 +1,276 @@
+/* Geist Glass design tokens — adapted directly from stencil-hq/tern (MIT License)
+ * lib/theme-geist/styles/theme.css, shell.css, sidebar.css, motion.css, palette.css
+ */
+:root {
+  color-scheme: light;
+
+  /* Opaque surface ladder */
+  --bg-1: #ededeb;
+  --bg-2: #efefec;
+  --bg-3: #fbfbfa;
+  --bg-4: #f6f6f5;
+  --bg-5: #f0f0ef;
+  --bg-6: #f5f5f4;
+
+  /* Translucent ink washes (never a line) */
+  --fill-1: rgb(24 26 44 / 3%);
+  --fill-2: rgb(24 26 44 / 6%);
+  --fill-3: rgb(24 26 44 / 10%);
+  --fill-4: rgb(24 26 44 / 15%);
+
+  /* Hairlines & dividers (never a fill) */
+  --l1: rgba(24, 26, 44, 0.07);
+  --l2: rgba(24, 26, 44, 0.1);
+  --l3: rgba(24, 26, 44, 0.15);
+  --l4: rgba(24, 26, 44, 0.22);
+
+  /* Typography ink hierarchy */
+  --t1: #1b1c20;
+  --t2: #55575f;
+  --t3: #6a6c74;
+  --t4: #a0a3aa;
+
+  /* Brand mark gradient (hero mark only) */
+  --a1: #44cfff;
+  --a2: #3b6cff;
+  --grad: linear-gradient(135deg, var(--a1), var(--a2));
+  --grad-ink: #05070b;
+
+  /* Semantic roles */
+  --accent: #3d6fff;
+  --accent-ink: #2448c4;
+  --accent-fill: #2f63f0;
+  --accent-fill-hover: #2453d6;
+  --accent-fill-press: #1e46ba;
+  --accent-tint: rgba(61, 111, 255, 0.1);
+  --accent-ring: rgba(61, 111, 255, 0.52);
+
+  --ok: #2fae74;
+  --ok-ink: #15784b;
+  --ok-tint: rgba(47, 174, 116, 0.1);
+
+  --warn: #d98a0b;
+  --warn-ink: #9a5a00;
+  --warn-tint: rgba(217, 138, 11, 0.12);
+
+  --bad: #e5484d;
+  --bad-ink: #c4262e;
+  --bad-fill: #bf3038;
+  --bad-tint: rgba(229, 72, 77, 0.1);
+
+  --live: #a86af4;
+  --live-tint: rgba(168, 106, 244, 0.12);
+
+  /* Neutral selection plates & lifted sidebar active card */
+  --row-r: 6px;
+  --row-cur: var(--fill-3);
+  --row-press: var(--fill-4);
+  --sel-bg: #ffffff;
+  --sel-shadow: inset 0 0 0 1px var(--l1), 0 1px 3px rgb(0 0 0 / 6%);
+  --card-shadow: 0 0 0 1px var(--l1), 0 1px 2px rgb(0 0 0 / 5%);
+  --panel-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 1px var(--l1), 0 2px 10px rgb(0 0 0 / 4%);
+
+  /* Floating glass materials */
+  --pop-edge: rgb(0 0 0 / 16%);
+  --pop-bg: rgba(250, 250, 249, 0.86);
+  --pop-filter: blur(28px) saturate(165%);
+  --pop-shadow:
+    0 0 0 0.5px var(--pop-edge),
+    0 1px 2px rgb(0 0 0 / 2%),
+    0 4px 10px rgb(0 0 0 / 4%),
+    0 10px 24px -8px rgb(0 0 0 / 11%);
+  /* Unblurred dim (matching stencil-hq/tern) so inner .cmdk glass never loses its backdrop root */
+  --modal-dim: rgba(24, 26, 44, 0.14);
+  --modal-bg: rgba(251, 251, 250, 0.96);
+  --modal-shadow:
+    0 0 0 0.5px var(--pop-edge),
+    0 1px 3px rgb(0 0 0 / 2%),
+    0 6px 16px rgb(0 0 0 / 5%),
+    0 16px 36px -10px rgb(0 0 0 / 14%);
+
+  /* Geometry & type scale */
+  --r-chip: 6px;
+  --r-ctl: 8px;
+  --r-card: 12px;
+  --r-panel: 16px;
+  --ctl-h-sm: 24px;
+  --ctl-h: 28px;
+  --ctl-h-lg: 32px;
+  --ctl-r-sm: 4px;
+  --ctl-r: 6px;
+  --fs-cap: 11px;
+  --fs-meta: 12px;
+  --fs-chrome: 13px;
+  --fs-copy: 14px;
+  --lh-chrome: 16px;
+  --lh-meta: 16px;
+  --sans: 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC', system-ui, sans-serif;
+  --mono: 'Ioskeley Mono Term', 'Cascadia Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-1: #070709;
+  --bg-2: #09090b;
+  --bg-3: #0f0f12;
+  --bg-4: #17171a;
+  --bg-5: #1d1d20;
+  --bg-6: #232326;
+
+  --fill-1: rgb(255 255 255 / 3.5%);
+  --fill-2: rgb(255 255 255 / 6.5%);
+  --fill-3: rgb(255 255 255 / 10.5%);
+  --fill-4: rgb(255 255 255 / 15.5%);
+
+  --l1: rgba(255, 255, 255, 0.07);
+  --l2: rgba(255, 255, 255, 0.1);
+  --l3: rgba(255, 255, 255, 0.15);
+  --l4: rgba(255, 255, 255, 0.24);
+
+  --t1: #ededed;
+  --t2: #a1a1a1;
+  --t3: #8a8a92;
+  --t4: #55555c;
+
+  --accent: #5a8cff;
+  --accent-ink: #9dbcff;
+  --accent-fill: #2a5fe0;
+  --accent-fill-hover: #356bf0;
+  --accent-fill-press: #2350c4;
+  --accent-tint: rgba(90, 140, 255, 0.14);
+  --accent-ring: rgba(90, 140, 255, 0.55);
+
+  --ok: #3ecf8e;
+  --ok-ink: #3ecf8e;
+  --ok-tint: rgba(62, 207, 142, 0.13);
+
+  --warn: #f5a524;
+  --warn-ink: #f5a524;
+  --warn-tint: rgba(245, 165, 36, 0.14);
+
+  --bad: #ff6166;
+  --bad-ink: #ff7b7f;
+  --bad-fill: #b52c35;
+  --bad-tint: rgba(255, 97, 102, 0.14);
+
+  --live-tint: rgba(168, 106, 244, 0.16);
+
+  --sel-bg: var(--fill-3);
+  --sel-shadow: inset 0 0 0 1px var(--l2), 0 1px 3px rgb(0 0 0 / 50%);
+  --card-shadow: 0 0 0 1px var(--l1), 0 1px 2px rgb(0 0 0 / 40%);
+  --panel-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045), 0 0 0 1px var(--l1), 0 6px 24px rgb(0 0 0 / 42%);
+
+  --pop-edge: rgb(0 0 0 / 60%);
+  --pop-bg: rgba(24, 24, 28, 0.88);
+  --pop-filter: blur(28px) saturate(155%) brightness(0.92);
+  --pop-shadow:
+    0 0 0 0.5px var(--pop-edge),
+    0 1px 2px rgb(0 0 0 / 35%),
+    0 4px 10px rgb(0 0 0 / 32%),
+    0 12px 28px -8px rgb(0 0 0 / 60%);
+  --modal-dim: rgba(0, 0, 0, 0.54);
+  --modal-bg: rgba(24, 24, 28, 0.97);
+  --modal-shadow:
+    0 0 0 0.5px var(--pop-edge),
+    0 1px 3px rgb(0 0 0 / 45%),
+    0 6px 18px rgb(0 0 0 / 42%),
+    0 18px 40px -10px rgb(0 0 0 / 68%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+html {
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: var(--sans);
+  font-size: var(--fs-chrome);
+  line-height: var(--lh-chrome);
+  color: var(--t1);
+  background: var(--bg-2);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.003em;
+}
+
+body.reduce-motion *,
+body.reduce-motion *::before,
+body.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: default;
+  text-align: inherit;
+}
+
+svg.ico {
+  width: 15px;
+  height: 15px;
+  display: block;
+  flex: none;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--mono);
+  letter-spacing: 0;
+}
+
+.selectable {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--l3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--l4);
+}

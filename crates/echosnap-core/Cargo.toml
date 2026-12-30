@@ -1,0 +1,25 @@
+[package]
+name = "echosnap-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Core domain logic for EchoSnap (回响快语): word library, sparse settings, AI/OCR pipeline, shuffle selector, updater."
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+parking_lot.workspace = true
+tokio.workspace = true
+reqwest.workspace = true
+tempfile.workspace = true
+directories.workspace = true
+rand.workspace = true
+sha2.workspace = true
+hex.workspace = true
+semver.workspace = true
+chrono.workspace = true
+uuid.workspace = true

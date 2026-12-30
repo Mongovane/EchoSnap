@@ -1,0 +1,38 @@
+[package]
+name = "echosnap-platform"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Cross-platform OS adapters for EchoSnap (Windows-first): WinRT OCR, SendInput with scancodes, clipboard paste, xcap capture, keyring secrets, UIPI elevation check."
+
+[dependencies]
+echosnap-core.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+image.workspace = true
+base64.workspace = true
+arboard = "3"
+xcap = "0.8"
+keyring = { version = "3", features = ["windows-native", "apple-native", "sync-secret-service"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Foundation",
+    "Foundation_Collections",
+    "Globalization",
+    "Graphics_Imaging",
+    "Media_Ocr",
+    "Storage_Streams",
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Com",
+    "Win32_System_Threading",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[target.'cfg(not(windows))'.dependencies]
+enigo = "0.3"
